@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hanger Development Kain - INATEX</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f6fa;
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.container {
+    padding: 10px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.card {
+    background: white;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.title {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.small {
+    font-size: 12px;
+    color: #666;
+}
+
+.price {
+    font-weight: bold;
+    color: #27ae60;
+    margin-top: 5px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 3px 6px;
+    font-size: 10px;
+    border-radius: 5px;
+    background: #eee;
+    margin-top: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+Hanger Development Kain - INATEX
+</header>
+
+<div class="container">
+
+<input type="text" id="search" placeholder="Search kain / OPS / warna...">
+
+<select id="filterKategori">
+<option value="">Semua Kategori</option>
+<option value="PUTIH">PUTIH</option>
+<option value="MISTY">MISTY</option>
+<option value="HITAM">HITAM</option>
+<option value="TUA">TUA</option>
+</select>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+const data = [
+{no:1,kain:"COT MODAL INTERLOCK",comp:"100% COTTON MODAL",ops:"RSDV-2300003",warna:"PUTIH",harga:"118000",kategori:"PUTIH"},
+{no:2,kain:"SIDO 3 TRACK M-TIIS",comp:"100% POLYESTER",ops:"RSDV-2400085",warna:"JET BLACK",harga:"87000",kategori:"PUTIH"},
+{no:3,kain:"STONE MESH M-TIIS",comp:"93.8% POLYESTER, 6.2% SPANDEX",ops:"RSDV-2500028",warna:"PUTIH",harga:"99000",kategori:"PUTIH"},
+{no:4,kain:"BAMBOO SPDX JERSEY",comp:"95% BAMBOO, 5% SPANDEX",ops:"RSDV-2500041",warna:"MERAH BATA",harga:"119000",kategori:"PUTIH"},
+{no:5,kain:"COT SPDX PIQUE ENZYM",comp:"96.33% COTTON, 3.67% SPANDEX",ops:"RSDV-2500046",warna:"RUST",harga:"112000",kategori:"PUTIH"},
+{no:6,kain:"ECOVERO SPDX 7X3",comp:"93% RAYON ECOVERO, 7% SPANDEX",ops:"RSDV-2500072",warna:"SCOURING",harga:"102000",kategori:"PUTIH"},
+{no:7,kain:"REPREVE MESH 34 SPDX M-TIIS",comp:"42.7% REPREVE, 47.7% POLYESTER, 9.6% SPANDEX",ops:"RSDV-2500074",warna:"PUTIH",harga:"120000",kategori:"PUTIH"},
+{no:8,kain:"RAYON MVS SPDX JERSEY",comp:"95% RAYON, 5% SPANDEX",ops:"RSDV-2500082",warna:"DARK MAHOGANY",harga:"102000",kategori:"PUTIH"},
+{no:9,kain:"MODAL SPDX JERSEY",comp:"95% MODAL, 5% SPANDEX",ops:"RSDV-2500088",warna:"BIRU MD",harga:"144000",kategori:"PUTIH"},
+{no:10,kain:"CVC KERANG",comp:"100% CVC",ops:"RSDV-2500117",warna:"MINERAL GREEN",harga:"92000",kategori:"PUTIH"},
+{no:11,kain:"COT ORGANIK SPDX JERSEY",comp:"93% COTTON ORGANIK, 7% SPANDEX",ops:"RSDV-2500127",warna:"HITAM",harga:"164000",kategori:"PUTIH"},
+{no:12,kain:"DANBOWL CP ENZYM",comp:"65% COTTON, 35% POLYESTER",ops:"RSDV-2500149",warna:"LIGHT GREY",harga:"109000",kategori:"PUTIH"},
+{no:13,kain:"LUJI MESH M-TIIS",comp:"91.5% POLYESTER, 8.5% SPANDEX",ops:"RSDV-2500150",warna:"PUTIH",harga:"90000",kategori:"PUTIH"},
+{no:14,kain:"DENIM SPDX",comp:"74.16% COTTON, 21.79% POLYESTER, 4.05% SPANDEX",ops:"RSDV-2500165",warna:"NAVY-COKLAT",harga:"104000",kategori:"PUTIH"},
+{no:15,kain:"CVC SQUARE PIQUE ENZYM",comp:"100% CVC",ops:"RSDV-2500178",warna:"MUSTARD",harga:"94000",kategori:"PUTIH"},
+{no:16,kain:"M-VIS DANBOWL LITE",comp:"79% POLYESTER, 16% RAYON, 5% SPANDEX",ops:"RSDV-2500189",warna:"HIJAU",harga:"94000",kategori:"PUTIH"},
+{no:17,kain:"COT SPDX JERSEY ENZYM",comp:"93% COTTON, 7% SPANDEX",ops:"RSMT-2500095",warna:"HITAM",harga:"124000",kategori:"PUTIH"},
+{no:18,kain:"COT SPDX JERSEY ENZYM",comp:"95% COTTON, 5% SPANDEX",ops:"RSDV-2600002",warna:"PINK MUDA",harga:"117000",kategori:"PUTIH"},
+{no:19,kain:"KOTAK 3X3 M-TIIS UV",comp:"93% POLYESTER, 7% SPANDEX",ops:"RSMK-2500014",warna:"PUTIH",harga:"104000",kategori:"PUTIH"},
+{no:20,kain:"MODAL DANBOWL",comp:"45.6% MODAL, 48.4% POLYESTER, 6% SPANDEX",ops:"RSMK-2500017",warna:"DOVE",harga:"124000",kategori:"PUTIH"},
+{no:21,kain:"DANBOWL M-TIIS ENZYM",comp:"44% MODAL, 52% POLYESTER, 4% SPANDEX",ops:"RSMK-2500025",warna:"NAVY",harga:"126000",kategori:"PUTIH"},
+{no:22,kain:"ECOVERO MISTY JERSEY",comp:"88.2% ECOVERO, 11.8% SPANDEX",ops:"RSDV-2500089",warna:"MISTY",harga:"117000",kategori:"MISTY"},
+{no:23,kain:"BIG BOX M-TIIS",comp:"96% POLYESTER, 4% SPANDEX",ops:"RSMT-2300239",warna:"PUTIH",harga:"96000",kategori:"PUTIH"},
+{no:24,kain:"COT JERSEY ENZYM",comp:"100% COTTON",ops:"RSMT-2400081",warna:"HIJAU SAGE",harga:"119000",kategori:"PUTIH"},
+{no:25,kain:"ECOVERO BLACK JERSEY",comp:"92.5% ECOVERO, 7.5% SPANDEX",ops:"RSDV-2400133",warna:"HITAM",harga:"129000",kategori:"HITAM"},
+{no:26,kain:"SHINY GRID M-TIIS",comp:"100% POLYESTER",ops:"RSMT-2500001",warna:"BR BLUE",harga:"86000",kategori:"PUTIH"},
+{no:27,kain:"SQUARED GRID M-TIIS",comp:"100% POLYESTER",ops:"RSMT-2500004",warna:"PUTIH",harga:"90000",kategori:"PUTIH"},
+{no:28,kain:"COT INTERLOCK ENZYM",comp:"100% COTTON",ops:"RSMT-2500027",warna:"NAVY",harga:"119000",kategori:"PUTIH"},
+{no:29,kain:"POL SPDX JERSEY",comp:"88.2% POLYESTER, 11.8% SPANDEX",ops:"RSMT-2500031",warna:"PUTIH",harga:"97000",kategori:"PUTIH"},
+{no:30,kain:"M-VIS DANBOWL",comp:"45% RAYON, 50% POLYESTER, 5% SPANDEX",ops:"RSDV-2500190",warna:"HITAM",harga:"94000",kategori:"PUTIH"},
+{no:31,kain:"COT SPDX 2X1",comp:"95% COTTON, 5% SPANDEX",ops:"RSMT-2500102",warna:"HITAM",harga:"108000",kategori:"PUTIH"},
+{no:32,kain:"COTTON ULTRA HIGH",comp:"100% COTTON",ops:"RSDV-2500141",warna:"HITAM",harga:"114000",kategori:"PUTIH"},
+{no:33,kain:"CVC JAGUARD ENZYM",comp:"100% CVC",ops:"RSMT-2500124",warna:"ECRU",harga:"94000",kategori:"PUTIH"},
+{no:34,kain:"REPREVE CLASSIC BOX",comp:"60% REPREVE, 35% POLYESTER, 5% SPANDEX",ops:"RSMT-2500132",warna:"PUTIH",harga:"137000",kategori:"PUTIH"},
+{no:35,kain:"LACOSTE STRIPE",comp:"50% TWIST COT PE, 50% COTTON",ops:"RSMT-2500140",warna:"HITAM R",harga:"122000",kategori:"TUA"},
+{no:36,kain:"SPDX PARAGON",comp:"66% RAYON, 29% POLYESTER, 5% SPANDEX",ops:"RSMT-2500159",warna:"OLIVE",harga:"92000",kategori:"PUTIH"},
+{no:37,kain:"BAMBOO JERSEY",comp:"100% BAMBOO COTTON",ops:"RSMT-2500165",warna:"UNGU",harga:"106000",kategori:"PUTIH"},
+{no:38,kain:"CVC SPDX BABYTERRY",comp:"95% CVC, 5% SPANDEX",ops:"RSMT-2500178",warna:"CREAM",harga:"99000",kategori:"PUTIH"},
+{no:39,kain:"RAYON SPDX 2X1",comp:"95% RAYON, 5% SPANDEX",ops:"RSMT-2500194",warna:"HITAM",harga:"97000",kategori:"PUTIH"},
+{no:40,kain:"REPREVE PINEAPPLE",comp:"62.3% REPREVE, 31.2% POLYESTER, 6.5% SPANDEX",ops:"RSMT-2500235",warna:"PUTIH",harga:"139000",kategori:"PUTIH"},
+{no:41,kain:"BORDER RIB ENZYM",comp:"90% COTTON, 10% POLYESTER",ops:"RSMT-2500237",warna:"CREAM/EGGNOG",harga:"107000",kategori:"PUTIH"},
+{no:42,kain:"NYLON DANBOWL",comp:"65% POLY, 35% NYLON",ops:"RSDV-2500174",warna:"PUTIH",harga:"117000",kategori:"PUTIH"},
+{no:43,kain:"NYLON BIRD EYE",comp:"55% POLYESTER, 45% NYLON",ops:"RSDV-2600013",warna:"PUTIH",harga:"122000",kategori:"PUTIH"},
+{no:44,kain:"COT FANON WOLLTERRY",comp:"53% COTTON, 47% FANON",ops:"RSDV-2500183",warna:"JET BLACK",harga:"142000",kategori:"PUTIH"},
+{no:45,kain:"BLINKER M-TIIS",comp:"91% POLYESTER, 9% FILAMENT",ops:"RSDV-2600007",warna:"PUTIH",harga:"89000",kategori:"PUTIH"},
+{no:46,kain:"ULTRA MAX",comp:"100% COTTON",ops:"RSMT-2600035",warna:"HITAM",harga:"110000",kategori:"PUTIH"},
+{no:47,kain:"COTTON ULTRA INTERLOCK",comp:"100% COTTON",ops:"RSDV-2500140",warna:"OLIVE OIL",harga:"150000",kategori:"PUTIH"},
+{no:48,kain:"NYLON SPDX INTERLOCK",comp:"86.5% NYLON, 13.5% SPANDEX",ops:"RSDV-2600020",warna:"HITAM",harga:"152000",kategori:"PUTIH"},
+];
+
+function render(dataFilter) {
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+
+    dataFilter.forEach(item => {
+        list.innerHTML += `
+        <div class="card">
+            <div class="title">${item.kain}</div>
+            <div class="small">${item.comp}</div>
+            <div class="small">OPS: ${item.ops}</div>
+            <div class="small">Warna: ${item.warna}</div>
+            <div class="price">Rp ${parseInt(item.harga).toLocaleString()}</div>
+            <div class="tag">${item.kategori}</div>
+        </div>
+        `;
+    });
+}
+
+function filterData() {
+    const keyword = document.getElementById("search").value.toLowerCase();
+    const kategori = document.getElementById("filterKategori").value;
+
+    const filtered = data.filter(item => {
+        return (
+            (item.kain.toLowerCase().includes(keyword) ||
+            item.ops.toLowerCase().includes(keyword) ||
+            item.warna.toLowerCase().includes(keyword)) &&
+            (kategori === "" || item.kategori === kategori)
+        );
+    });
+
+    render(filtered);
+}
+
+document.getElementById("search").addEventListener("input", filterData);
+document.getElementById("filterKategori").addEventListener("change", filterData);
+
+render(data);
+
+</script>
+
+</body>
+</html>
